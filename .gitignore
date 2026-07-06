@@ -31,3 +31,9 @@ build/
 
 ### VS Code ###
 .vscode/
+
+### Local logs and uploads ###
+logs/
+tour-images/
+.DS_Store
+
