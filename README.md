@@ -51,23 +51,15 @@ http://localhost:8080
 
 ## Project Status
 
-Current status for the intermediate submission:
+All planned features for the final submission have been implemented:
 
-- Spring Boot backend is implemented
-- REST API is available
-- Angular frontend can load tour data from the backend
-- Angular frontend can create new tours through the backend
-- Data is currently stored in memory
-
-## Next Steps
-
-Planned features for the final submission:
-
-- PostgreSQL database
-- JPA / Hibernate persistence
-- Full CRUD functionality
-- Tour logs connected to backend
-- Map integration
-- Import and export functionality
-- Unit tests
-- Logging
+- PostgreSQL database integration
+- JPA / Hibernate for data persistence
+- CRUD operations for tours and tour logs
+- Computed attributes (popularity & child-friendliness)
+- Map integration (Leaflet + OpenRouteService API)
+- PDF report generation (single tour report & summary report)
+- JSON import and export for tours
+- Unit tests (JUnit & Mockito)
+- Logging with Log4j2
+- JWT authentication for users
