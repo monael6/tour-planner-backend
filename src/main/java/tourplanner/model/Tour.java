@@ -68,26 +68,34 @@ public class Tour {
     /**
      * Computed attribute: Popularity is derived from number of logs.
      * Design Pattern: computed value in domain model.
+     * @Transient sagt JPA/Hibernate, dass dieses Feld NICHT in der DB gespeichert,
+     * sondern bei jeder API-Anfrage dynamisch berechnet wird.
      */
     @Transient
     public String getPopularity() {
+        // Zählt die Logbucheinträge (wie oft wurde die Tour gefahren?)
         int count = tourLogs == null ? 0 : tourLogs.size();
         if (count == 0) return "None";
-        if (count <= 2) return "Low";
-        if (count <= 5) return "Medium";
-        return "High";
+        if (count <= 2) return "Low";      // 1-2 Fahrten
+        if (count <= 5) return "Medium";   // 3-5 Fahrten
+        return "High";                     // > 5 Fahrten
     }
 
     /**
      * Computed attribute: Child-friendliness derived from recorded difficulty,
      * total times and distances across all logs.
+     * @Transient sagt JPA/Hibernate, dass dieses Feld NICHT in der DB gespeichert,
+     * sondern live berechnet wird.
      */
     @Transient
     public String getChildFriendliness() {
         if (tourLogs == null || tourLogs.isEmpty()) return "Unknown";
 
+        // Prüft, ob irgendein Logeintrag als "Hard" eingestuft wurde
         boolean hasHard = tourLogs.stream()
                 .anyMatch(l -> "Hard".equalsIgnoreCase(l.getDifficulty()));
+        
+        // Berechnet die durchschnittliche Distanz und Fahrtdauer aller Logs
         double avgDist = tourLogs.stream()
                 .mapToDouble(TourLog::getTotalDistance)
                 .average().orElse(0);
@@ -95,6 +103,10 @@ public class Tour {
                 .mapToDouble(TourLog::getTotalTime)
                 .average().orElse(0);
 
+        // Kriterien für Kinderfreundlichkeit:
+        // - Wenn schwer, > 10 km oder > 2 Std. ➔ "Low"
+        // - Wenn > 5 km oder > 1 Std. ➔ "Medium"
+        // - Ansonsten flach und kurz ➔ "High"
         if (hasHard || avgDist > 10 || avgTime > 120) return "Low";
         if (avgDist > 5 || avgTime > 60) return "Medium";
         return "High";
